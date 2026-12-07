@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Climate entity for current water temperature and target setpoint control
 - Reauth flow: if your API key is revoked or changed, Home Assistant will prompt you to re-enter it rather than requiring a full remove/re-add
 - `entity_category` assignments: diagnostic entities (connectivity, errors, filter status, chemistry status) are now grouped as diagnostic; config entities (filtration duration/frequency, boost mode) are grouped as config
 - Developer setup instructions in README

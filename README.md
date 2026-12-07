@@ -8,7 +8,7 @@ A Home Assistant custom integration for [Arctic Spas](https://www.arcticspas.com
 
 ## Features
 
-- **Temperature monitoring & control** — current water temp, setpoint adjustment via slider
+- **Temperature monitoring & control** — current water temp and target adjustment through a climate entity or slider
 - **Pump control** — toggle jets on/off for Pump 1 (high speed) and Pump 2
 - **Light control** — switch spa lights on/off
 - **SpaBoy water chemistry** — real-time pH and ORP readings with status indicators
@@ -42,6 +42,7 @@ custom_components/
     __init__.py
     api.py
     binary_sensor.py
+    climate.py
     config_flow.py
     const.py
     coordinator.py
@@ -109,9 +110,15 @@ custom_components/
 
 | Entity | Range | Description |
 |--------|-------|-------------|
-| Temperature Setpoint | 80–104 °F | Adjust target water temperature |
+| Temperature Setpoint | 59–104 °F | Adjust target water temperature |
 | Filtration Duration | 1–24 hr | Filter cycle length |
 | Filtration Frequency | 1–24 x/day | Filter cycles per day |
+
+### Climate
+
+The **Temperature Control** climate entity reports the current water temperature and target
+setpoint, and supports setting a target temperature from 59–104 °F. The spa's heater remains
+available in heat mode; this integration does not expose a heater power-off control.
 
 ## Automation Examples
 
@@ -165,11 +172,11 @@ automation:
       - condition: time
         weekday: [fri, sat, sun]
     action:
-      - action: number.set_value
+      - action: climate.set_temperature
         target:
-          entity_id: number.arctic_spa_temperature_setpoint
+          entity_id: climate.arctic_spa_temperature_control
         data:
-          value: 104
+          temperature: 104
 ```
 
 ## API
